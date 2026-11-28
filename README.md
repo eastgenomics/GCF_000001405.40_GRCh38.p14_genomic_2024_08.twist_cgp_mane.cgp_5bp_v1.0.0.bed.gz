@@ -4,7 +4,7 @@ Code to build and test the CGP_5BP custom annotation BED for eggd_vep, and the r
 jobs that ran it.
 
 - Jira: [DI-4391](https://cuhbioinformatics.atlassian.net/browse/DI-4391) (epic DI-3197, Atlas solid cancer pipeline)
-- Confluence: _link to the controlled file page_
+- Confluence: [controlled file page](https://cuhbioinformatics.atlassian.net/wiki/spaces/DV/pages/4887708055)
 
 ## What the file is
 
