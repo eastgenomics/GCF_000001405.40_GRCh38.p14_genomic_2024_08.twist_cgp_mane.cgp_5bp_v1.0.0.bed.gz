@@ -1,0 +1,125 @@
+== A. build.sh output matches the hand-computed answer
+  PASS
+== B. all checks pass on the correct output
+  PASS  1. BGZF-compressed, with a tabix index listing the panel's 3 chromosomes
+  PASS  2. no header; every row is chrom, start, end, CGP_5BP (6 rows)
+  PASS  3. sorted by chromosome, start; all intervals within chromosome bounds
+  PASS  4. no overlapping or book-ended rows
+  PASS  5. covers exactly the panel's bases (852 bp)
+  PASS  6. every panel row fully inside one CGP_5BP row (8 of 8)
+        5:1295113-1295113 -> 5 1295111 1295114 CGP_5BP
+        5:1295135-1295135 -> 5 1295133 1295136 CGP_5BP
+        9:21971000-21971000 -> 9 21970896 21971213 CGP_5BP
+        5:1295050-1295100 -> nothing
+  PASS  7. tabix returns CGP_5BP at the TERT hotspots and CDKN2A, and nothing between TERT exon 1 and the hotspots
+  -- 7 passed, 0 failed
+== C. negative control: unmerged rows (a variant would get CGP_5BP&CGP_5BP) must be caught
+  PASS  1. BGZF-compressed, with a tabix index listing the panel's 3 chromosomes
+  PASS  2. no header; every row is chrom, start, end, CGP_5BP (8 rows)
+  PASS  3. sorted by chromosome, start; all intervals within chromosome bounds
+        row 2 1:150-250 overlaps or touches the row before
+        row 4 1:400-450 overlaps or touches the row before
+  FAIL  4. no overlapping or book-ended rows
+  PASS  5. covers exactly the panel's bases (902 bp)
+  PASS  6. every panel row fully inside one CGP_5BP row (8 of 8)
+        5:1295113-1295113 -> 5 1295111 1295114 CGP_5BP
+        5:1295135-1295135 -> 5 1295133 1295136 CGP_5BP
+        9:21971000-21971000 -> 9 21970896 21971213 CGP_5BP
+        5:1295050-1295100 -> nothing
+  PASS  7. tabix returns CGP_5BP at the TERT hotspots and CDKN2A, and nothing between TERT exon 1 and the hotspots
+  -- 6 passed, 1 failed
+  -> detected, as it should be
+== D. negative control: a missing region must be caught
+  PASS  1. BGZF-compressed, with a tabix index listing the panel's 3 chromosomes
+  PASS  2. no header; every row is chrom, start, end, CGP_5BP (5 rows)
+  PASS  3. sorted by chromosome, start; all intervals within chromosome bounds
+  PASS  4. no overlapping or book-ended rows
+        panel bases missing: 5	1295133	1295136
+  FAIL  5. covers exactly the panel's bases (849 bp)
+  FAIL  6. every panel row fully inside one CGP_5BP row (7 of 8)
+        5:1295113-1295113 -> 5 1295111 1295114 CGP_5BP
+        5:1295135-1295135 -> nothing
+        9:21971000-21971000 -> 9 21970896 21971213 CGP_5BP
+        5:1295050-1295100 -> nothing
+  FAIL  7. tabix returns CGP_5BP at the TERT hotspots and CDKN2A, and nothing between TERT exon 1 and the hotspots
+  -- 4 passed, 3 failed
+  -> detected, as it should be
+== E. negative control: a wrong label must be caught
+  PASS  1. BGZF-compressed, with a tabix index listing the panel's 3 chromosomes
+        row 1: 1	100	250	CGP_500BP
+  FAIL  2. no header; every row is chrom, start, end, CGP_5BP (6 rows)
+  PASS  3. sorted by chromosome, start; all intervals within chromosome bounds
+  PASS  4. no overlapping or book-ended rows
+  PASS  5. covers exactly the panel's bases (852 bp)
+  PASS  6. every panel row fully inside one CGP_5BP row (8 of 8)
+        5:1295113-1295113 -> 5 1295111 1295114 CGP_5BP
+        5:1295135-1295135 -> 5 1295133 1295136 CGP_5BP
+        9:21971000-21971000 -> 9 21970896 21971213 CGP_5BP
+        5:1295050-1295100 -> nothing
+  PASS  7. tabix returns CGP_5BP at the TERT hotspots and CDKN2A, and nothing between TERT exon 1 and the hotspots
+  -- 6 passed, 1 failed
+  -> detected, as it should be
+== F. negative control: bases outside the panel must be caught
+  PASS  1. BGZF-compressed, with a tabix index listing the panel's 3 chromosomes
+  PASS  2. no header; every row is chrom, start, end, CGP_5BP (6 rows)
+  PASS  3. sorted by chromosome, start; all intervals within chromosome bounds
+  PASS  4. no overlapping or book-ended rows
+        bases not in the panel: 1	250	260
+  FAIL  5. covers exactly the panel's bases (862 bp)
+  PASS  6. every panel row fully inside one CGP_5BP row (8 of 8)
+        5:1295113-1295113 -> 5 1295111 1295114 CGP_5BP
+        5:1295135-1295135 -> 5 1295133 1295136 CGP_5BP
+        9:21971000-21971000 -> 9 21970896 21971213 CGP_5BP
+        5:1295050-1295100 -> nothing
+  PASS  7. tabix returns CGP_5BP at the TERT hotspots and CDKN2A, and nothing between TERT exon 1 and the hotspots
+  -- 6 passed, 1 failed
+  -> detected, as it should be
+== G. negative control: no label column (VEP would report coordinates) must be caught
+  PASS  1. BGZF-compressed, with a tabix index listing the panel's 3 chromosomes
+        row 1: 1	100	250
+        row 2: 1	300	450
+        row 3: 5	1294765	1294994
+        row 4: 5	1295111	1295114
+        row 5: 5	1295133	1295136
+  FAIL  2. no header; every row is chrom, start, end, CGP_5BP (6 rows)
+  PASS  3. sorted by chromosome, start; all intervals within chromosome bounds
+  PASS  4. no overlapping or book-ended rows
+  PASS  5. covers exactly the panel's bases (852 bp)
+  PASS  6. every panel row fully inside one CGP_5BP row (8 of 8)
+        5:1295113-1295113 -> 5 1295111 1295114
+        5:1295135-1295135 -> 5 1295133 1295136
+        9:21971000-21971000 -> 9 21970896 21971213
+        5:1295050-1295100 -> nothing
+  FAIL  7. tabix returns CGP_5BP at the TERT hotspots and CDKN2A, and nothing between TERT exon 1 and the hotspots
+  -- 5 passed, 2 failed
+  -> detected, as it should be
+== H. negative control: an uncompressed, unindexed file must be caught
+        [bgzip] /tmp/tmp.ZXI14MpgUP/fixture/neg.bed.gz: not a compressed file -- ignored
+        no index /tmp/tmp.ZXI14MpgUP/fixture/neg.bed.gz.tbi
+        1,2c1,3
+        < [E::hts_idx_load3] Could not load local index file '/tmp/tmp.ZXI14MpgUP/fixture/neg.bed.gz.tbi' : No such file or directory
+        < Could not load .tbi index of /tmp/tmp.ZXI14MpgUP/fixture/neg.bed.gz: No such file or directory
+        ---
+        > 1
+        > 5
+        > 9
+  FAIL  1. BGZF-compressed, with a tabix index listing the panel's 3 chromosomes
+  PASS  2. no header; every row is chrom, start, end, CGP_5BP (0 rows)
+  PASS  3. sorted by chromosome, start; all intervals within chromosome bounds
+  PASS  4. no overlapping or book-ended rows
+        panel bases missing: 1	100	200
+        panel bases missing: 1	150	250
+        panel bases missing: 1	300	400
+        panel bases missing: 1	400	450
+        panel bases missing: 5	1294765	1294994
+  FAIL  5. covers exactly the panel's bases (0 bp)
+  FAIL  6. every panel row fully inside one CGP_5BP row (0 of 8)
+        5:1295113-1295113 -> nothing
+        5:1295135-1295135 -> nothing
+        9:21971000-21971000 -> nothing
+        5:1295050-1295100 -> nothing
+  FAIL  7. tabix returns CGP_5BP at the TERT hotspots and CDKN2A, and nothing between TERT exon 1 and the hotspots
+  -- 3 passed, 4 failed
+  -> detected, as it should be
+
+SELF-TEST OK

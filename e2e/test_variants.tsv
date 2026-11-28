@@ -1,0 +1,10 @@
+#chrom	pos	alt	expected	note
+5	1295113	A	CGP_5BP	TERT C228T hotspot (G>A); hotspot rows added in the 5 bp panel BED v1.0.1
+5	1295135	A	CGP_5BP	TERT C250T hotspot (G>A); hotspot rows added in the 5 bp panel BED v1.0.1
+5	1295080	.	none	TERT promoter between exon 1 and the hotspots: in the 500 bp panel_bed, not in CGP_5BP
+9	21970896	.	none	CDKN2A: last base before the merged CGP_5BP region 9:21970896-21971213 (0-based start)
+9	21970897	.	CGP_5BP	CDKN2A: first base of the merged CGP_5BP region
+9	21971100	.	CGP_5BP	CDKN2A: in both the NM_000077.5 and NM_058195.4 exons, merged into one row; one label expected
+9	21971213	.	CGP_5BP	CDKN2A: last base of the merged CGP_5BP region
+9	21971214	.	none	CDKN2A: first base after the merged CGP_5BP region, in the 500 bp panel_bed
+1	1000000	.	dropped	outside the 500 bp panel_bed, so removed before annotation

@@ -1,0 +1,22 @@
+## synthetic test VCF (job-JG5KX404YjyQ7Yx6B2PyPY04)
+  PASS  1. CSQ header lists the CGP_5BP field (8 variants in the output)
+  PASS  2. CGP_5BP is only ever 'CGP_5BP' or empty, never repeated (CSQ entries: '' x5, 'CGP_5BP' x8)
+  PASS  3. SNVs: CGP_5BP set exactly when the variant lies in a CGP_5BP region (5 inside, 3 outside)
+  PASS  4. every reported variant lies in the panel_bed
+        5:1295113 expected CGP_5BP, got CGP_5BP  (TERT C228T hotspot (G>A); hotspot rows added in the 5 bp panel BED v1.0.1)
+        5:1295135 expected CGP_5BP, got CGP_5BP  (TERT C250T hotspot (G>A); hotspot rows added in the 5 bp panel BED v1.0.1)
+        5:1295080 expected none, got none  (TERT promoter between exon 1 and the hotspots: in the 500 bp panel_bed, not in CGP_5BP)
+        9:21970896 expected none, got none  (CDKN2A: last base before the merged CGP_5BP region 9:21970896-21971213 (0-based start))
+        9:21970897 expected CGP_5BP, got CGP_5BP  (CDKN2A: first base of the merged CGP_5BP region)
+        9:21971100 expected CGP_5BP, got CGP_5BP  (CDKN2A: in both the NM_000077.5 and NM_058195.4 exons, merged into one row; one label expected)
+        9:21971213 expected CGP_5BP, got CGP_5BP  (CDKN2A: last base of the merged CGP_5BP region)
+        9:21971214 expected none, got none  (CDKN2A: first base after the merged CGP_5BP region, in the 500 bp panel_bed)
+        1:1000000 expected dropped, got dropped  (outside the 500 bp panel_bed, so removed before annotation)
+  PASS  5. every synthetic test variant has its expected outcome
+  PASS  6. both TERT hotspots kept, annotated as upstream_gene_variant on NM_198253.3
+        5:1295113 upstream_gene_variant
+        5:1295135 upstream_gene_variant
+  PASS  7. CDKN2A 9:21971100 annotated on both NM_000077.5 and NM_058195.4, each with one CGP_5BP
+        NM_000077.5
+        NM_058195.4
+  -- 7 passed, 0 failed

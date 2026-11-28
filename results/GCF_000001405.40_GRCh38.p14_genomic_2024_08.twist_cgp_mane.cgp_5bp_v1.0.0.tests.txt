@@ -1,0 +1,15 @@
+bedtools v2.31.1
+tabix (htslib) 1.21
+Checking GCF_000001405.40_GRCh38.p14_genomic_2024_08.twist_cgp_mane.cgp_5bp_v1.0.0.bed.gz against GCF_000001405.40_GRCh38.p14_genomic_2024_08.twist_cgp_mane.exons_5bp_v1.0.1.bed
+  PASS  1. BGZF-compressed, with a tabix index listing the panel's 23 chromosomes
+  PASS  2. no header; every row is chrom, start, end, CGP_5BP (8282 rows)
+  PASS  3. sorted by chromosome, start; all intervals within chromosome bounds
+  PASS  4. no overlapping or book-ended rows
+  PASS  5. covers exactly the panel's bases (1598695 bp)
+  PASS  6. every panel row fully inside one CGP_5BP row (8486 of 8486)
+        5:1295113-1295113 -> 5 1295111 1295114 CGP_5BP
+        5:1295135-1295135 -> 5 1295133 1295136 CGP_5BP
+        9:21971000-21971000 -> 9 21970896 21971213 CGP_5BP
+        5:1295050-1295100 -> nothing
+  PASS  7. tabix returns CGP_5BP at the TERT hotspots and CDKN2A, and nothing between TERT exon 1 and the hotspots
+  -- 7 passed, 0 failed

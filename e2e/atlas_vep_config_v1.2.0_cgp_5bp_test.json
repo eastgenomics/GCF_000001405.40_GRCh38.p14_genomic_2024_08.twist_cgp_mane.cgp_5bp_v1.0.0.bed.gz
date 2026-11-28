@@ -1,0 +1,173 @@
+{
+    "config_information": {
+        "genome_build": "GRCh38",
+        "assay": "Atlas",
+        "config_version": "1.2.0_cgp_5bp_test"
+    },
+    "vep_resources": {
+        "vep_docker": "file-J5gjB684qY59yqYf1BzjbZg6",
+        "vep_cache": "file-J5gkjK841bfkf3bX9q3f3KjY",
+        "plugin_config": "file-J5gpV804z2gkyP3gZBYGj9jY",
+        "reference_fasta": "file-J5gj73Q4K24X5Qx2j3Pk6BGY",
+        "reference_fai": "file-J5gkpyQ4fVqj2f2G2Y5QqpbK",
+        "reference_gzi": "file-J5gkq084vZV3P6X642f8F339",
+        "ref_bcftools": "file-Gb772VQ4XGyzQ0Zk615XbZ0X"
+    },
+    "custom_annotations": [
+        {
+            "name": "ClinVar",
+            "type": "vcf",
+            "annotation_type": "exact",
+            "force_coordinates": "0",
+            "vcf_fields": "CLNSIG,CLNREVSTAT,CLNDN,CLNSIGCONF",
+            "required_fields": "ClinVar,ClinVar_CLNSIG,ClinVar_CLNSIGCONF,ClinVar_CLNDN",
+            "resource_files": [
+                {
+                    "file_id": "file-J9vq4X04jXvZxYK5jQXqZk4b",
+                    "index_id": "file-J9vq58Q4VkV86PG1g61f8x1F"
+                }
+            ]
+        },
+        {
+            "name": "gnomADe",
+            "type": "vcf",
+            "annotation_type": "exact",
+            "force_coordinates": "0",
+            "vcf_fields": "AC,AN,AF",
+            "required_fields": "gnomADe_AC,gnomADe_AN,gnomADe_AF",
+            "resource_files": [
+                {
+                    "file_id": "file-GvJqP704JBpk2YBB1PzJQkb2",
+                    "index_id": "file-GvJqPxQ4JBpz9y18zPg7f5F0"
+                }
+            ]
+        },
+        {
+            "name": "gnomADg",
+            "type": "vcf",
+            "annotation_type": "exact",
+            "force_coordinates": "0",
+            "vcf_fields": "AC,AN,AF",
+            "required_fields": "gnomADg_AC,gnomADg_AN,gnomADg_AF",
+            "resource_files": [
+                {
+                    "file_id": "file-Gv81v784JBpxkK585b4FY9b2",
+                    "index_id": "file-GvZBvy84JBpYG2yypqQPq3zP"
+                }
+            ]
+        },
+        {
+            "name": "IncludeVariant",
+            "type": "vcf",
+            "annotation_type": "exact",
+            "force_coordinates": "0",
+            "vcf_fields": "IncludeList",
+            "required_fields": "IncludeVariant_IncludeList",
+            "resource_files": [
+                {
+                    "file_id": "file-J9jx5V048xy03xXV0b79F4p1",
+                    "index_id": "file-J9jx6Q848xy63pKFj46p1BV3"
+                }
+            ]
+        },
+        {
+            "name": "GENIE",
+            "type": "vcf",
+            "annotation_type": "exact",
+            "force_coordinates": "0",
+            "vcf_fields": "SameNucleotideChange_All_Cancers_Count_N_221639,SameAminoAcidChange_All_Cancers_Count_N_221639,SameOrDownstreamTruncatingVariantsPerAA_All_Cancers_Count_N_221639,NestedInframeDeletionsPerAA_All_Cancers_Count_N_221639,SameNucleotideChange_Solid_Cancers_Count_N_192330,SameAminoAcidChange_Solid_Cancers_Count_N_192330,SameOrDownstreamTruncatingVariantsPerAA_Solid_Cancers_Count_N_192330,NestedInframeDeletionsPerAA_Solid_Cancers_Count_N_192330",
+            "required_fields": "GENIE_SameNucleotideChange_All_Cancers_Count_N_221639,GENIE_SameAminoAcidChange_All_Cancers_Count_N_221639,GENIE_SameOrDownstreamTruncatingVariantsPerAA_All_Cancers_Count_N_221639,GENIE_NestedInframeDeletionsPerAA_All_Cancers_Count_N_221639,GENIE_SameNucleotideChange_Solid_Cancers_Count_N_192330,GENIE_SameAminoAcidChange_Solid_Cancers_Count_N_192330,GENIE_SameOrDownstreamTruncatingVariantsPerAA_Solid_Cancers_Count_N_192330,GENIE_NestedInframeDeletionsPerAA_Solid_Cancers_Count_N_192330",
+            "resource_files": [
+                {
+                    "file_id": "file-JB70G6840Q09jkFBxQvPy3g5",
+                    "index_id": "file-JB70G7j40Q0Bf09Y390fg8JK"
+                }
+            ]
+        },
+        {
+            "name": "CGP_5BP",
+            "type": "bed",
+            "annotation_type": "overlap",
+            "force_coordinates": "0",
+            "required_fields": "CGP_5BP",
+            "resource_files": [
+                {
+                    "file_id": "file-JG5KGy04KZy2f18x6bjpk6f4",
+                    "index_id": "file-JG5KGy04KZyPbv1933q2gQj2"
+                }
+            ]
+        }
+    ],
+    "plugins": [
+        {
+            "name": "SpliceAI",
+            "pm_file": "file-J5gpYb84GVQvxJyg3jQ904Kf",
+            "required_fields": "SpliceAI_pred_DS_AG,SpliceAI_pred_DS_AL,SpliceAI_pred_DS_DG,SpliceAI_pred_DS_DL,SpliceAI_pred_DP_AG,SpliceAI_pred_DP_AL,SpliceAI_pred_DP_DG,SpliceAI_pred_DP_DL",
+            "resource_files": [
+                {
+                    "file_id": "file-G9FFZ18433GpzFVy9XxfyBG4",
+                    "index_id": "file-G9FFZb8433GvX5jJ23bQB2z7",
+                    "prefix": "snv="
+                },
+                {
+                    "file_id": "file-G9FFGbQ433GbXjxQBYy79X75",
+                    "index_id": "file-G9FFGX0433GqkpYv23jB853V",
+                    "prefix": "indel="
+                }
+            ]
+        },
+        {
+            "name": "CADD",
+            "pm_file": "file-J5gpVf84vKQV95bzK04K3FB9",
+            "required_fields": "CADD_PHRED",
+            "resource_files": [
+                {
+                    "file_id": "file-GvXK0Zj463q3JyB4k1Z6kFqJ",
+                    "index_id": "file-GvXJ4304ZJz333bkQX06vKZx"
+                },
+                {
+                    "file_id": "file-GvXJ5J041Jq97byQfyb9JF3z",
+                    "index_id": "file-GvXJ5Vj4k5331YfvbVz98J22"
+                }
+            ]
+        },
+        {
+            "name": "REVEL",
+            "pm_file": "file-J937ZK84QK28pFqfp1ZVGj1K",
+            "required_fields": "REVEL",
+            "resource_files": [
+                {
+                    "file_id": "file-G9bzGjQ433GxQQ844VP65q4Z",
+                    "index_id": "file-G9bzKz0433Gx66X058gYBYbB",
+                    "prefix": "file="
+                }
+            ],
+            "suffix": "no_match=1"
+        },
+        {
+            "name": "HGVSpOneLetter",
+            "pm_file": "file-JFJ7Fj040PzF4VfBqGk49JVg",
+            "required_fields": "HGVSp_OneLetter,HGVSp_SyntaxFlag",
+            "resource_files": []
+        }
+    ],
+    "additional_flags": [
+        "dir_plugins=/data/Plugins"
+    ],
+    "additional_fields": [
+        "Allele",
+        "SYMBOL",
+        "Consequence",
+        "IMPACT",
+        "EXON",
+        "INTRON",
+        "Feature",
+        "HGVSc",
+        "HGVSp",
+        "HGVSg",
+        "HGVS_OFFSET",
+        "STRAND",
+        "Existing_variation",
+        "VARIANT_CLASS"
+    ]
+}

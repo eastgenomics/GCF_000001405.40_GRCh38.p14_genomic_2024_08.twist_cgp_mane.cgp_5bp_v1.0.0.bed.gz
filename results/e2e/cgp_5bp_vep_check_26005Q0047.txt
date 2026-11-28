@@ -1,0 +1,7 @@
+## 26005Q0047 (job-JG5KX4Q4YjyQ8qkvPb2J1fF3)
+  PASS  1. CSQ header lists the CGP_5BP field (30549 variants in the output)
+  PASS  2. CGP_5BP is only ever 'CGP_5BP' or empty, never repeated (CSQ entries: '' x27148, 'CGP_5BP' x4253)
+  PASS  3. SNVs: CGP_5BP set exactly when the variant lies in a CGP_5BP region (3073 inside, 15206 outside)
+  INFO  indels: 12270 of 12270 agree with the BED (indel edges depend on VEP's trimming and 3' shifting, so not a pass/fail check)
+  PASS  4. every reported variant lies in the panel_bed
+  -- 4 passed, 0 failed
